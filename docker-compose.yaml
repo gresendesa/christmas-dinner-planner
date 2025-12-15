@@ -1,0 +1,26 @@
+services:
+  app:
+    container_name: christmas-dinner-planner
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # Passa as variáveis para o processo de BUILD do Next.js
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+    restart: always
+    #ports:
+    #  - "3000:3000"
+    # Passa as variáveis para o ambiente de RUNTIME (Server Side)
+    environment:
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      # Adicione outras variáveis de ambiente privadas aqui, se houver (ex: SUPABASE_SERVICE_ROLE_KEY)
+    env_file:
+      - .env.local
+    networks:
+      - app
+  
+networks:
+  app:
+    external: true
