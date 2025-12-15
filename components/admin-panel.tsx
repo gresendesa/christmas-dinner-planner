@@ -10,8 +10,15 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { createClient } from "@/lib/supabase/client"
 import { useToast } from "@/hooks/use-toast"
-import { Trash2, Plus, Users, Utensils, UserX } from "lucide-react"
+import { Trash2, Plus, Users, Utensils, UserX, Pencil } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 
 interface AdminPanelProps {
   initialFoods: Food[]
@@ -27,6 +34,8 @@ export function AdminPanel({ initialFoods, initialChoices }: AdminPanelProps) {
     description: "",
     serves_people: 6,
   })
+  const [editingFood, setEditingFood] = useState<Food | null>(null)
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
   const { toast } = useToast()
   const supabase = createClient()
 
@@ -62,6 +71,54 @@ export function AdminPanel({ initialFoods, initialChoices }: AdminPanelProps) {
       toast({
         title: "Erro",
         description: "Não foi possível adicionar a comida",
+        variant: "destructive",
+      })
+    }
+  }
+
+  const handleEditFood = (food: Food) => {
+    setEditingFood(food)
+    setIsEditDialogOpen(true)
+  }
+
+  const handleUpdateFood = async () => {
+    if (!editingFood || !editingFood.name.trim()) {
+      toast({
+        title: "Nome obrigatório",
+        description: "Digite o nome da comida",
+        variant: "destructive",
+      })
+      return
+    }
+
+    try {
+      const { data, error } = await supabase
+        .from("foods")
+        .update({
+          name: editingFood.name,
+          category: editingFood.category,
+          description: editingFood.description,
+          serves_people: editingFood.serves_people,
+        })
+        .eq("id", editingFood.id)
+        .select()
+        .single()
+
+      if (error) throw error
+
+      setFoods(foods.map((f) => (f.id === data.id ? data : f)))
+      setIsEditDialogOpen(false)
+      setEditingFood(null)
+
+      toast({
+        title: "Comida atualizada!",
+        description: `${data.name} foi atualizado com sucesso`,
+      })
+    } catch (error) {
+      console.error(error)
+      toast({
+        title: "Erro",
+        description: "Não foi possível atualizar a comida",
         variant: "destructive",
       })
     }
@@ -346,20 +403,117 @@ export function AdminPanel({ initialFoods, initialChoices }: AdminPanelProps) {
                       {food.description && <p className="text-sm text-muted-foreground">{food.description}</p>}
                       <p className="text-xs text-muted-foreground mt-1">Serve {food.serves_people} pessoas</p>
                     </div>
-                    <Button
-                      variant="destructive"
-                      size="icon"
-                      onClick={() => handleDeleteFood(food.id, food.name)}
-                      className="shrink-0"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
+                    <div className="flex gap-2 shrink-0">
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={() => handleEditFood(food)}
+                        className="border-christmas-gold/30 hover:bg-christmas-gold/10"
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="destructive"
+                        size="icon"
+                        onClick={() => handleDeleteFood(food.id, food.name)}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
                   </div>
                 )
               })}
             </div>
           </CardContent>
         </Card>
+
+        {/* Modal de edição */}
+        <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+          <DialogContent className="sm:max-w-[500px]">
+            <DialogHeader>
+              <DialogTitle className="text-2xl text-christmas-green flex items-center gap-2">
+                <Pencil className="h-6 w-6" />
+                Editar Comida
+              </DialogTitle>
+              <DialogDescription>Atualize as informações da comida no cardápio</DialogDescription>
+            </DialogHeader>
+            {editingFood && (
+              <div className="space-y-4 py-4">
+                <div className="space-y-2">
+                  <Label htmlFor="edit-name">Nome da Comida</Label>
+                  <Input
+                    id="edit-name"
+                    value={editingFood.name}
+                    onChange={(e) => setEditingFood({ ...editingFood, name: e.target.value })}
+                    placeholder="Ex: Peru Assado"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="edit-category">Categoria</Label>
+                  <Select
+                    value={editingFood.category}
+                    onValueChange={(value) => setEditingFood({ ...editingFood, category: value as Food["category"] })}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="entrada">Entrada</SelectItem>
+                      <SelectItem value="prato_principal">Prato Principal</SelectItem>
+                      <SelectItem value="acompanhamento">Acompanhamento</SelectItem>
+                      <SelectItem value="sobremesa">Sobremesa</SelectItem>
+                      <SelectItem value="bebida">Bebida</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="edit-serves">Serve quantas pessoas</Label>
+                  <Input
+                    id="edit-serves"
+                    type="number"
+                    min="1"
+                    value={editingFood.serves_people}
+                    onChange={(e) =>
+                      setEditingFood({ ...editingFood, serves_people: Number.parseInt(e.target.value) || 1 })
+                    }
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="edit-description">Descrição</Label>
+                  <Textarea
+                    id="edit-description"
+                    value={editingFood.description}
+                    onChange={(e) => setEditingFood({ ...editingFood, description: e.target.value })}
+                    placeholder="Descrição do prato"
+                  />
+                </div>
+
+                <div className="flex gap-2 pt-4">
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setIsEditDialogOpen(false)
+                      setEditingFood(null)
+                    }}
+                    className="flex-1"
+                  >
+                    Cancelar
+                  </Button>
+                  <Button
+                    onClick={handleUpdateFood}
+                    className="flex-1 bg-gradient-to-r from-christmas-green to-christmas-dark-green hover:from-christmas-green/90 hover:to-christmas-dark-green/80"
+                  >
+                    <Pencil className="mr-2 h-4 w-4" />
+                    Atualizar
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   )
