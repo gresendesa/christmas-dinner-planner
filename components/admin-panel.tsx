@@ -202,7 +202,7 @@ export function AdminPanel({ initialFoods, initialChoices }: AdminPanelProps) {
     <div className="min-h-screen bg-gradient-to-br from-christmas-red/10 via-background to-christmas-green/10">
       <div className="container mx-auto py-8 px-4 space-y-8">
         <div className="text-center space-y-2">
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-christmas-red via-christmas-gold to-christmas-green bg-clip-text text-transparent text-balance">
+          <h1 className="text-4xl md:text-5xl font-bold text-christmas-red text-balance">
             Painel Administrativo
           </h1>
           <p className="text-xl text-muted-foreground">Gerencie o cardápio da ceia de Natal</p>

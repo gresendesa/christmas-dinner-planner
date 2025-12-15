@@ -148,13 +148,12 @@ export function FoodSelection({
                             <div className="flex items-center justify-between gap-2">
                               <h4 className="font-semibold text-base leading-tight">{food.name}</h4>
                               <Badge variant={count > 2 ? "destructive" : count > 0 ? "secondary" : "outline"}>
-                                {count} {count === 1 ? "pessoa" : "pessoas"}
+                                {count} {count === 1 ? "pessoa escolheu isso" : "pessoas escolheram isso"}
                               </Badge>
                             </div>
                             {food.description && (
                               <p className="text-sm text-muted-foreground leading-relaxed">{food.description}</p>
                             )}
-                            <p className="text-xs text-muted-foreground">Serve {food.serves_people} pessoas</p>
                           </div>
                         </div>
                       </CardContent>

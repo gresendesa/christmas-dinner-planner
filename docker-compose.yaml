@@ -8,19 +8,21 @@ services:
       args:
         NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
         NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        NEXT_PUBLIC_ADMIN_PASSWORD: ${NEXT_PUBLIC_ADMIN_PASSWORD}
     restart: always
-    ports:
-      - "3000:3000"
+    #ports:
+    #  - "3000:3000"
     # Passa as variáveis para o ambiente de RUNTIME (Server Side)
     environment:
       - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
       - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      - NEXT_PUBLIC_ADMIN_PASSWORD=${NEXT_PUBLIC_ADMIN_PASSWORD}
       # Adicione outras variáveis de ambiente privadas aqui, se houver (ex: SUPABASE_SERVICE_ROLE_KEY)
     env_file:
       - .env.local
-    # networks:
-    #   - app
+    networks:
+      - app
   
-# networks:
-#   app:
-#     external: true
+networks:
+  app:
+    external: true
