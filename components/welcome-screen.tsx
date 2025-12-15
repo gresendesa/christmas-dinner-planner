@@ -58,7 +58,7 @@ export function WelcomeScreen({ foods, choices }: WelcomeScreenProps) {
         <Card className="w-full max-w-md shadow-2xl border-2 border-christmas-red/40 relative z-10">
           <CardHeader className="text-center space-y-2 pb-4">
             <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-christmas-green via-christmas-green/90 to-christmas-green/80 flex items-center justify-center mb-2 shadow-xl border-4 border-christmas-gold">
-              <Trees className="w-12 h-12 text-white drop-shadow-xl" strokeWidth={2.5} />
+              <span className="text-5xl drop-shadow-xl">🎄</span>
             </div>
             <CardTitle className="text-3xl font-bold text-balance bg-gradient-to-r from-christmas-red via-christmas-gold to-christmas-green bg-clip-text text-transparent">
               Natal Família Resende Rocha 2025
@@ -101,7 +101,10 @@ export function WelcomeScreen({ foods, choices }: WelcomeScreenProps) {
             <Button
               onClick={handleStart}
               disabled={!participantName.trim()}
-              className="w-full h-12 text-lg font-semibold bg-gradient-to-r from-christmas-red via-christmas-red/90 to-christmas-red/80 hover:from-christmas-red/90 hover:to-christmas-red/70 text-white shadow-lg"
+              className="w-full h-12 text-lg font-semibold shadow-lg"
+              style={{ backgroundColor: 'hsl(45, 93%, 47%)', color: '#000' }}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'hsl(45, 93%, 40%)'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'hsl(45, 93%, 47%)'}
               size="lg"
             >
               Começar
@@ -116,7 +119,7 @@ export function WelcomeScreen({ foods, choices }: WelcomeScreenProps) {
     <div className="min-h-screen bg-gradient-to-br from-christmas-red/10 via-background to-christmas-green/10">
       <div className="container mx-auto py-8 px-4 space-y-8">
         <div className="text-center space-y-2">
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-christmas-red via-christmas-gold to-christmas-green bg-clip-text text-transparent text-balance">
+          <h1 className="text-4xl md:text-5xl font-bold text-christmas-red text-balance">
             Olá, {participantName}!
           </h1>
           <p className="text-xl text-muted-foreground text-pretty">Escolha o que você vai trazer para a ceia</p>

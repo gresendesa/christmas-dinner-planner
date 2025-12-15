@@ -169,7 +169,10 @@ export function FoodSelection({
             onClick={handleSaveChoices}
             disabled={isLoading || selectedFoods.length === 0}
             size="lg"
-            className="w-full h-12 text-lg font-semibold bg-gradient-to-r from-christmas-green via-christmas-green/90 to-christmas-dark-green hover:from-christmas-green/90 hover:to-christmas-dark-green/80 text-white shadow-lg"
+            className="w-full h-12 text-lg font-semibold shadow-lg"
+            style={{ backgroundColor: 'hsl(45, 93%, 47%)', color: '#000' }}
+            onMouseEnter={(e) => !isLoading && (e.currentTarget.style.backgroundColor = 'hsl(45, 93%, 40%)')}
+            onMouseLeave={(e) => !isLoading && (e.currentTarget.style.backgroundColor = 'hsl(45, 93%, 47%)')}
           >
             {isLoading ? (
               <>
