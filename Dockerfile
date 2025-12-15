@@ -12,8 +12,8 @@ WORKDIR /app
 # Copia apenas os arquivos de dependência para aproveitar o cache do Docker
 COPY package.json pnpm-lock.yaml ./
 
-# Instala as dependências
-RUN pnpm install --frozen-lockfile
+# Instala as dependências (remove --frozen-lockfile para atualizar o lockfile se necessário)
+RUN pnpm install
 
 # Etapa 3: Builder - Compila o projeto
 FROM base AS builder

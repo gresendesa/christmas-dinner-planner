@@ -1,0 +1,55 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 942B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.21kB done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.1s
+
+#4 [base 1/3] FROM docker.io/library/node:22-alpine@sha256:9632533eda8061fc1e9960cfb3f8762781c07a00ee7317f5dc0e13c05e15166f
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 128B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 260.13kB 0.0s done
+#6 DONE 0.1s
+
+#7 [deps 1/3] WORKDIR /app
+#7 CACHED
+
+#8 [base 2/3] RUN apk add --no-cache libc6-compat
+#8 CACHED
+
+#9 [base 3/3] RUN corepack enable
+#9 CACHED
+
+#10 [builder 2/5] COPY --from=deps /app/node_modules ./node_modules
+#10 CACHED
+
+#11 [deps 2/3] COPY package.json pnpm-lock.yaml ./
+#11 CACHED
+
+#12 [deps 3/3] RUN pnpm install
+#12 CACHED
+
+#13 [builder 2/5] COPY --from=deps /app/node_modules ./node_modules
+#13 CACHED
+
+#14 [builder 3/5] COPY . .
+#14 DONE 0.1s
+
+#15 [builder 4/5] RUN pnpm run build
+#15 0.907 ! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-10.26.0.tgz
+#15 3.249 
+#15 3.249 > my-v0-project@0.1.0 build /app
+#15 3.249 > next build
+#15 3.249 
+#15 4.936    ▲ Next.js 16.0.10 (Turbopack)
+#15 4.937 
+#15 5.002    Creating an optimized production build ...

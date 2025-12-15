@@ -229,7 +229,7 @@ export function AdminPanel({ initialFoods, initialChoices }: AdminPanelProps) {
                           variant="destructive"
                           size="icon"
                           onClick={() => handleDeleteParticipant(participant.name)}
-                          className="shrink-0 bg-christmas-red hover:bg-christmas-red/90"
+                          className="shrink-0"
                         >
                           <UserX className="h-4 w-4" />
                         </Button>
@@ -350,7 +350,7 @@ export function AdminPanel({ initialFoods, initialChoices }: AdminPanelProps) {
                       variant="destructive"
                       size="icon"
                       onClick={() => handleDeleteFood(food.id, food.name)}
-                      className="bg-christmas-red hover:bg-christmas-red/90"
+                      className="shrink-0"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
